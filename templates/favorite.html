@@ -59,7 +59,7 @@
         document.querySelectorAll(".copy-btn").forEach(btn => {
             btn.addEventListener("click", () => {
                 copyToClipboard(btn.parentElement.dataset.face)
-                    .then(() => alert("コピーしました！"))
+                    .then(() => showButtonDone(btn, "✓ コピー済み", 1500))
                     .catch(() => alert("コピーに失敗しました"));
             });
         });

@@ -47,6 +47,11 @@
     /* 成功 */
     --success: #0E8F84;
 
+    /* 完了表示（コピー済み・追加済み） */
+    --done-soft: #DDF3E4;
+    --done-text: #0B6B3A;
+    --done-border: #B7E3C6;
+
     /* 形 */
     --radius: 12px;
     --radius-sm: 8px;
@@ -207,6 +212,22 @@ button:hover,
     background: var(--favorite-soft-hover);
 }
 
+/* 「お気に入り」と「✓ 追加済み」で幅が変わらないよう、幅をそろえる
+   （上下のリストでボタンの位置がずれるのを防ぐ） */
+.btn-favorite {
+    min-width: 8em;
+    text-align: center;
+}
+
+/* 押せない状態（追加済み）：ホバーで色を変えず、カーソルも通常のまま */
+button:disabled {
+    cursor: default;
+}
+
+.btn-favorite:disabled:hover {
+    background: var(--favorite-soft);
+}
+
 /* 編集ボタン：コピー・お気に入りと同じ「薄い塗り＋縁取り」トーンで、ブルー系で区別する */
 .btn-edit {
     background: var(--edit-soft);
@@ -216,6 +237,15 @@ button:hover,
 
 .btn-edit:hover {
     background: var(--edit-soft-hover);
+}
+
+/* 完了表示：「✓ コピー済み」「✓ 追加済み」など、操作が済んだ状態のボタン（グリーン） */
+.btn-done,
+.btn-done:hover {
+    background: var(--done-soft);
+    color: var(--done-text);
+    border-color: var(--done-border);
+    cursor: default;
 }
 
 /* ==========================================================
@@ -253,6 +283,13 @@ button:hover,
 .kaomoji-list li > :first-child:not(.drag-handle),
 .kaomoji-list li > .drag-handle + * {
     margin-left: auto;
+}
+
+/* 操作のヒント（小さめ・控えめな文字） */
+.hint {
+    margin: 0 0 12px;
+    font-size: 0.85rem;
+    color: var(--text-sub);
 }
 
 /* 並び替え用のつかむ部分（ここをドラッグしたときだけ並び替えが動く） */

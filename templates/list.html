@@ -14,7 +14,7 @@
     {% if logged_in %}
         <p><a href="/favorite">お気に入りを見る</a></p>
     {% else %}
-        <p><a href="/favorite_local">お気に入りを見る</a></p>
+        <p><a href="/favorite_local">ローカルお気に入りを見る</a></p>
     {% endif %}
 
     <br><br>
@@ -62,8 +62,9 @@
         // ------------------------------
         document.body.addEventListener("click", (e) => {
             if (!e.target.classList.contains("copy-btn")) return;
-            copyToClipboard(e.target.dataset.face)
-                .then(() => alert("コピーしました！"))
+            const btn = e.target;
+            copyToClipboard(btn.dataset.face)
+                .then(() => showButtonDone(btn, "✓ コピー済み", 1500))
                 .catch(() => alert("コピーに失敗しました"));
         });
 
@@ -77,18 +78,24 @@
             const name = btn.dataset.name;
             const face = btn.dataset.face;
 
-            let fav = JSON.parse(localStorage.getItem("local_fav") || "[]");
+            try {
+                let fav = JSON.parse(localStorage.getItem("local_fav") || "[]");
 
-            if (!fav.some(item => item.name === name)) {
-                fav.push({ name: name, face: face });
-                const json = JSON.stringify(fav);
-                localStorage.setItem("local_fav", json);
-                localStorage.setItem("local_fav_backup", json);
-                alert("お気に入りに追加しました！");
-            } else {
-                alert("すでにお気に入りに入っています！");
+                if (!fav.some(item => item.name === name)) {
+                    fav.push({ name: name, face: face });
+                    const json = JSON.stringify(fav);
+                    localStorage.setItem("local_fav", json);
+                    localStorage.setItem("local_fav_backup", json);
+                }
+                markLocalFavoriteAdded(btn);   // 追加済み（すでに入っていた場合も同じ表示）
+            } catch (err) {
+                console.error("お気に入りの保存に失敗:", err);
+                alert("お気に入りの保存に失敗しました");
             }
         });
+
+        // ページを開いた時点で、すでにお気に入りのものを「追加済み」にする
+        syncLocalFavoriteButtons();
 
         // ------------------------------
         // ライブ検索
@@ -151,7 +158,7 @@
                     } else {
                         const favBtn = document.createElement("button");
                         favBtn.type = "button";
-                        favBtn.className = "local-fav-btn btn";
+                        favBtn.className = "local-fav-btn btn btn-favorite";
                         favBtn.dataset.name = item.name;
                         favBtn.dataset.face = item.face;
                         favBtn.textContent = "お気に入り";
@@ -160,6 +167,9 @@
 
                     resultsList.appendChild(li);
                 });
+
+                // 検索結果のお気に入りボタンも、登録済みなら「追加済み」にする
+                syncLocalFavoriteButtons();
             }
         });
     </script>
