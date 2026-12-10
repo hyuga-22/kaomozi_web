@@ -20,15 +20,26 @@ https://kaomozi-web.onrender.com/
 
 ## 画面イメージ
 
-検索して、コピーして、お気に入りに追加するまでの流れです（公開デモで利用できます）。
+### 一般ユーザー向け（公開デモで利用できます）
 
-<img src="docs/images/flaskozi-demo.gif" alt="Flaskoziの操作の流れ。検索欄に入力して顔文字を絞り込み、コピーし、お気に入りに追加して、お気に入り画面の検索欄に貼り付けて確認する" width="360">
+<table>
+<tr>
+<td valign="top" align="center"><b>操作の流れ</b><br><br><img src="docs/images/flaskozi-demo.gif" alt="Flaskoziの操作の流れ。検索欄に入力して顔文字を絞り込み、コピーし、お気に入りに追加して、お気に入り画面の検索欄に貼り付けて確認する" width="360"></td>
+<td valign="top" align="center"><b>スマホ表示</b><br><br><img src="docs/images/flaskozi-mobile.webp" alt="スマートフォンで表示したメインメニュー" width="260"></td>
+</tr>
+</table>
 
-| スマホ表示（デモで利用可） | 管理者メニュー（デモでは利用不可） | 管理者の復元画面・ZIP（デモでは利用不可） |
-|---|---|---|
-| <img src="docs/images/flaskozi-mobile.webp" alt="スマートフォンで表示したメインメニュー" width="240"> | <img src="docs/images/flaskozi-admin-menu.webp" alt="管理者メニュー。登録・編集・削除・リクエスト確認・バックアップ・復元・ログアウト" width="300"> | <img src="docs/images/flaskozi-admin-restore.webp" alt="データ復元画面。ZIP選択、復元項目の選択、パスコード入力" width="300"> |
+### 管理者向け（公開デモでは利用できません）
 
-管理者機能は公開デモでは利用できないため、画面のみ掲載しています。
+管理者機能は公開デモでは使えないため、画面のみ掲載しています。
+
+**管理者メニュー**
+
+<img src="docs/images/flaskozi-admin-menu.webp" alt="管理者メニュー。登録・編集・削除・リクエスト確認・バックアップ・復元・ログアウト" width="600">
+
+**データ復元画面（ZIPのバックアップから復元）**
+
+<img src="docs/images/flaskozi-admin-restore.webp" alt="データ復元画面。ZIP選択、復元項目の選択、パスコード入力" width="600">
 
 ## 解決する課題
 
@@ -159,7 +170,7 @@ python app.py
 │   ├── favorite.json
 │   └── admin.json.example    # 管理者情報の見本（実際の admin.json はGit管理外）
 ├── docs/
-│   └── images/               # READMEに掲載している画面イメージ（GIF・スクリーンショット）
+│   └── images/ 
 ├── static/
 │   ├── style.css             # 共通スタイル（デザイントークン含む）
 │   └── app.js                # 共通JavaScript（コピー処理など）
