@@ -170,7 +170,7 @@ python app.py
 │   ├── favorite.json
 │   └── admin.json.example    # 管理者情報の見本（実際の admin.json はGit管理外）
 ├── docs/
-│   └── images/ 
+│   └── images/               # READMEに掲載している画面イメージ（GIF・スクリーンショット）
 ├── static/
 │   ├── style.css             # 共通スタイル（デザイントークン含む）
 │   └── app.js                # 共通JavaScript（コピー処理など）
