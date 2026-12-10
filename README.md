@@ -24,8 +24,8 @@ https://kaomozi-web.onrender.com/
 
 <table>
 <tr>
-<td valign="top" align="center"><b>操作の流れ</b><br><br><img src="docs/images/flaskozi-demo.gif" alt="Flaskoziの操作の流れ。検索欄に入力して顔文字を絞り込み、コピーし、お気に入りに追加して、お気に入り画面の検索欄に貼り付けて確認する" width="360"></td>
-<td valign="top" align="center"><b>スマホ表示</b><br><br><img src="docs/images/flaskozi-mobile.webp" alt="スマートフォンで表示したメインメニュー" width="260"></td>
+<td valign="top" align="center"><b>操作の流れ（検索 → コピー → お気に入り）</b><br><br><img src="docs/images/flaskozi-demo.gif" alt="Flaskoziの操作の流れ。検索欄に入力して顔文字を絞り込み、コピーし、お気に入りに追加して、お気に入り画面の検索欄に貼り付けて確認する" width="360"></td>
+<td valign="top" align="center"><b>スマホ表示（メインメニュー）</b><br><br><img src="docs/images/flaskozi-mobile.webp" alt="スマートフォンで表示したメインメニュー" width="260"></td>
 </tr>
 </table>
 
